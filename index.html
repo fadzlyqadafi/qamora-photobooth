@@ -1,28 +1,26 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Qamora Photobooth — Capture Our Moment</title>
-  
-  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans) -->
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-dark: #2c0404;
-      --bg-mid: #5a0b0b;
-      --bg-bright: #7d1212;
-      --card-bg: rgba(24, 3, 3, 0.58);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --pill-bg: rgba(255, 255, 255, 0.14);
-      --pill-active: rgba(255, 255, 255, 0.28);
-      --accent-red: #b81d1d;
+      --bg-dark: #280303;
+      --card-bg: rgba(24, 3, 3, 0.62);
+      --card-border: rgba(255, 255, 255, 0.13);
       --text-main: #ffffff;
       --text-muted: rgba(255, 255, 255, 0.78);
       --star-color: #f5b942;
+      --avail-color: #38d399;
+      --booked-color: #ef4444;
+      --unavail-color: #9ca3af;
     }
 
     * {
@@ -35,19 +33,19 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-main);
       background-color: var(--bg-dark);
-      /* Gradasi merah marun + pencahayaan lembut */
+      /* Gradasi merah marun dari terang ke gelap di bawah */
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(165, 28, 28, 0.45) 0%, transparent 42%),
-        radial-gradient(circle at 85% 32%, rgba(145, 20, 20, 0.4) 0%, transparent 45%),
-        radial-gradient(circle at 20% 65%, rgba(155, 24, 24, 0.35) 0%, transparent 45%),
-        linear-gradient(180deg, #4b0808 0%, #660e0e 35%, #480707 70%, #330404 100%);
+        radial-gradient(circle at 15% 8%, rgba(175, 30, 30, 0.48) 0%, transparent 42%),
+        radial-gradient(circle at 85% 30%, rgba(145, 20, 20, 0.4) 0%, transparent 45%),
+        radial-gradient(circle at 20% 65%, rgba(135, 18, 18, 0.35) 0%, transparent 45%),
+        linear-gradient(180deg, #520909 0%, #680f0f 28%, #470707 65%, #260202 100%);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
       line-height: 1.6;
     }
 
-    /* Pola Grid Halus seperti pada Desain */
+    /* Pattern Kotak-Kotak Halus */
     body::before {
       content: "";
       position: fixed;
@@ -55,8 +53,8 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.048) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.048) 1px, transparent 1px);
       background-size: 95px 95px;
       transform: rotate(-3deg) scale(1.08);
     }
@@ -64,7 +62,7 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -77,9 +75,9 @@
     /* Animasi Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.visible {
@@ -87,112 +85,152 @@
       transform: translateY(0);
     }
 
-    /* Efek Tekan & Hover Tombol */
+    /* Efek Hover & Klik Tombol */
     .btn-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 9px 22px;
+      padding: 10px 24px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 500;
       color: var(--text-main);
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(25, 4, 4, 0.55);
-      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(25, 4, 4, 0.6);
+      backdrop-filter: blur(10px);
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.25s ease,
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease;
       user-select: none;
+      white-space: nowrap;
     }
 
     .btn-pill:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.35);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
     }
 
     .btn-pill:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #c92424, #8f1111);
-      border-color: rgba(255, 255, 255, 0.25);
-      box-shadow: 0 6px 18px rgba(184, 29, 29, 0.4);
+      background: linear-gradient(135deg, #cf2626, #8f1111);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 20px rgba(184, 29, 29, 0.45);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #de2b2b, #a31414);
-      box-shadow: 0 10px 24px rgba(210, 35, 35, 0.55);
+      background: linear-gradient(135deg, #e02d2d, #a61414);
+      box-shadow: 0 12px 26px rgba(215, 38, 38, 0.6);
     }
 
-    /* Navbar */
+    /* =========================================
+       NAVBAR (1 BARIS RAPI DI DESKTOP & HP)
+       ========================================= */
     header {
-      padding: 28px 0 12px;
+      padding: 20px 0 12px;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
     }
 
     .nav-wrap {
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
+      align-items: center;
+      flex-wrap: nowrap;
       gap: 12px;
+      width: 100%;
     }
 
     .nav-wrap .btn-pill {
-      font-size: 0.8rem;
-      padding: 7px 20px;
-      background: rgba(20, 3, 3, 0.68);
+      font-size: 0.82rem;
+      padding: 8px 22px;
+      background: rgba(20, 3, 3, 0.75);
     }
 
-    /* Hero Section */
+    /* =========================================
+       HERO SECTION (FULL 1 VIEW DESKTOP)
+       ========================================= */
     .hero {
+      min-height: calc(100vh - 82px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-      padding: 54px 0 48px;
+      padding: 24px 0 64px;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.25rem);
-      line-height: 1.18;
+      font-size: clamp(2.45rem, 6.4vw, 4.75rem);
+      line-height: 1.14;
       font-weight: 700;
-      margin-bottom: 26px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      margin-bottom: 34px;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.42);
+      transition: transform 0.35s ease;
+    }
+
+    .hero h1:hover {
+      transform: translateY(-3px);
     }
 
     .hero-actions {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
     }
 
-    /* About Section */
+    .hero-actions .btn-pill {
+      padding: 12px 28px;
+      font-size: 0.92rem;
+    }
+
+    /* =========================================
+       ABOUT SECTION
+       ========================================= */
     .about-grid {
       display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 32px;
+      grid-template-columns: 290px 1fr;
+      gap: 36px;
       align-items: center;
-      margin: 24px 0 76px;
+      margin: 20px 0 92px;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(24, 3, 3, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+    }
+
+    .about-grid:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
 
     .about-card-img {
       width: 100%;
       aspect-ratio: 4 / 4.3;
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
       background: #1c3fa8;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
       transition: transform 0.35s ease;
     }
 
-    .about-card-img:hover {
-      transform: translateY(-4px) rotate(-1deg);
+    .about-grid:hover .about-card-img {
+      transform: scale(1.02) rotate(-1deg);
     }
 
     .about-card-img img {
@@ -203,40 +241,44 @@
     }
 
     .about-text h2 {
-      font-size: clamp(1.6rem, 3vw, 2.05rem);
-      line-height: 1.25;
+      font-size: clamp(1.7rem, 3.2vw, 2.2rem);
+      line-height: 1.24;
       margin-bottom: 14px;
     }
 
     .about-text p {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 12px;
       text-align: justify;
     }
 
-    /* Section Headers */
+    /* =========================================
+       SECTION HEADERS
+       ========================================= */
     .section-block {
-      margin-bottom: 84px;
+      margin-bottom: 92px;
     }
 
     .section-header {
       text-align: center;
-      max-width: 560px;
-      margin: 0 auto 28px;
+      max-width: 580px;
+      margin: 0 auto 30px;
     }
 
     .section-header h2 {
-      font-size: clamp(1.85rem, 3.8vw, 2.45rem);
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
       margin-bottom: 8px;
     }
 
     .section-header p {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
-    /* Service Tabs (2 Baris seperti Desain) */
+    /* =========================================
+       OUR SERVICE TABS & CARDS
+       ========================================= */
     .service-tabs {
       display: flex;
       flex-direction: column;
@@ -253,22 +295,23 @@
     }
 
     .tab-btn {
-      padding: 7px 20px;
+      padding: 8px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(20, 3, 3, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(20, 3, 3, 0.58);
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       color: #fff;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
     }
 
     .tab-btn:active {
@@ -276,24 +319,23 @@
     }
 
     .tab-btn.active {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.26);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       font-weight: 600;
     }
 
-    /* Service Display Panel */
     .service-panel {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(12px) scale(0.985);
+        transform: translateY(14px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -303,10 +345,10 @@
 
     .service-badge {
       display: inline-block;
-      padding: 6px 20px;
+      padding: 6px 22px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 14px;
@@ -321,22 +363,25 @@
     .glass-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: 18px;
+      padding: 22px 24px;
       backdrop-filter: blur(10px);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
     }
 
     .glass-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.26);
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
     }
 
     .glass-card h3 {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       color: #fff;
     }
 
@@ -344,22 +389,22 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .feature-list li {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 0.8rem;
+      gap: 10px;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     .check-dot {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       color: #4b0808;
       display: inline-flex;
       align-items: center;
@@ -373,17 +418,17 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .price-list li {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      padding-bottom: 4px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      padding-bottom: 5px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
     }
 
     .price-list li:last-child {
@@ -394,7 +439,7 @@
     .price-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
     }
 
     .price-val {
@@ -403,20 +448,31 @@
     }
 
     .service-cta-note {
-      margin-top: 16px;
+      margin-top: 18px;
       text-align: right;
     }
 
-    /* Schedule Box */
+    /* =========================================
+       SCHEDULE SECTION (UNLIMITED BULAN + 3 STATUS)
+       ========================================= */
     .schedule-box {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 26px;
       backdrop-filter: blur(10px);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .schedule-box:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45);
     }
 
     .schedule-top {
@@ -424,19 +480,52 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+    }
+
+    .month-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .month-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: scale(1.08);
+    }
+
+    .month-btn:active {
+      transform: scale(0.92);
     }
 
     .schedule-month {
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 1rem;
+      min-width: 145px;
+      text-align: center;
     }
 
     .schedule-legend {
       display: flex;
+      flex-wrap: wrap;
       gap: 14px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -447,13 +536,14 @@
     }
 
     .dot-status {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
     }
 
-    .dot-open { background: #38d399; }
-    .dot-booked { background: #ef4444; }
+    .dot-open { background: var(--avail-color); }
+    .dot-booked { background: var(--booked-color); }
+    .dot-unavail { background: var(--unavail-color); }
 
     .calendar-grid {
       display: grid;
@@ -463,82 +553,150 @@
     }
 
     .cal-day-name {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       font-weight: 600;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
     }
 
     .cal-cell {
-      padding: 9px 4px;
-      border-radius: 10px;
-      font-size: 0.8rem;
+      padding: 10px 4px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 500;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       cursor: pointer;
-      transition: transform 0.18s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
     }
 
     .cal-cell:hover {
-      transform: scale(1.06);
-      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .cal-cell.open {
+      border-color: rgba(56, 211, 153, 0.35);
+      background: rgba(56, 211, 153, 0.08);
+    }
+
+    .cal-cell.open:hover {
+      background: rgba(56, 211, 153, 0.2);
     }
 
     .cal-cell.booked {
-      background: rgba(220, 38, 38, 0.28);
-      border-color: rgba(248, 113, 113, 0.4);
+      background: rgba(220, 38, 38, 0.3);
+      border-color: rgba(248, 113, 113, 0.45);
       color: #fca5a5;
       text-decoration: line-through;
     }
 
-    .cal-cell.open {
-      border-color: rgba(56, 211, 153, 0.28);
+    .cal-cell.unavailable {
+      background: rgba(156, 163, 175, 0.16);
+      border-color: rgba(156, 163, 175, 0.32);
+      color: #9ca3af;
     }
 
     .schedule-status-text {
-      margin-top: 14px;
-      font-size: 0.8rem;
+      margin-top: 16px;
+      font-size: 0.82rem;
       text-align: center;
       color: var(--text-muted);
+      min-height: 24px;
     }
 
-    /* Captured Moments Gallery */
-    .gallery-container {
-      max-width: 720px;
+    /* =========================================
+       CAROUSEL LOOP (CAPTURED MOMENTS & TESTIMONI)
+       ========================================= */
+    .carousel-wrapper {
+      max-width: 760px;
       margin: 0 auto;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 22px;
       padding: 24px;
       backdrop-filter: blur(10px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .carousel-wrapper:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.42);
     }
 
     .gallery-filters {
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .carousel-controls-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .carousel-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 3, 3, 0.78);
+      color: #fff;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.22s ease;
+      z-index: 5;
+    }
+
+    .carousel-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.1);
+    }
+
+    .carousel-nav-btn:active {
+      transform: scale(0.92);
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
       gap: 16px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Item Captured Moments */
     .photo-slot {
+      flex: 0 0 calc((100% - 32px) / 3);
       aspect-ratio: 3 / 4.2;
-      background: #dcdcdc;
-      border-radius: 14px;
+      background: #2b0606;
+      border-radius: 16px;
       overflow: hidden;
       position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       cursor: pointer;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .photo-slot:hover {
-      transform: translateY(-5px) scale(1.02);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.38);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
     }
 
     .photo-slot img {
@@ -546,46 +704,35 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
     }
 
     .photo-caption {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 10px 12px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
-      font-size: 0.75rem;
+      padding: 12px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      font-size: 0.78rem;
+      font-weight: 500;
       color: #fff;
-      opacity: 0;
-      transition: opacity 0.25s ease;
     }
 
-    .photo-slot:hover .photo-caption {
-      opacity: 1;
-    }
-
-    /* Testimoni */
-    .testi-grid {
-      max-width: 760px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
+    /* Item Testimoni */
     .testi-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      flex: 0 0 calc((100% - 32px) / 3);
+      background: rgba(18, 2, 2, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 16px;
       padding: 20px;
-      backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
     .testi-card:hover {
       transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .quote-mark {
@@ -598,59 +745,85 @@
 
     .stars {
       color: var(--star-color);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       letter-spacing: 2px;
       margin-bottom: 10px;
     }
 
     .testi-body {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       margin-bottom: 18px;
     }
 
     .testi-author strong {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: #fff;
     }
 
     .testi-author span {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
 
-    /* Contact / Footer */
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .c-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .c-dot.active {
+      width: 22px;
+      background: #ffffff;
+    }
+
+    /* =========================================
+       CONTACT US / FOOTER (SPACE BAWAH LEGA)
+       ========================================= */
     footer {
       text-align: center;
-      padding: 16px 0 64px;
+      padding: 20px 0 125px;
     }
 
     .social-links {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 24px;
-      margin-top: 24px;
+      gap: 26px;
+      margin-top: 26px;
     }
 
     .social-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
     .social-icon:hover {
-      transform: translateY(-4px) scale(1.06);
-      background: rgba(255, 255, 255, 0.2);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      transform: translateY(-5px) scale(1.08);
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
     }
 
     .social-icon:active {
@@ -663,28 +836,62 @@
       fill: currentColor;
     }
 
-    /* Responsive Mobile */
+    /* =========================================
+       RESPONSIVE MOBILE (HP)
+       ========================================= */
     @media (max-width: 768px) {
+      /* Navbar tetap 1 baris rata kiri-kanan di HP */
+      header {
+        padding: 14px 0 8px;
+      }
+
+      .nav-wrap {
+        gap: 6px;
+        justify-content: space-between;
+      }
+
+      .nav-wrap .btn-pill {
+        flex: 1 1 0;
+        padding: 8px 6px;
+        font-size: 0.72rem;
+        text-align: center;
+      }
+
+      .hero {
+        min-height: 78vh;
+        padding: 20px 0 40px;
+      }
+
       .about-grid {
         grid-template-columns: 1fr;
         max-width: 420px;
         margin-left: auto;
         margin-right: auto;
+        padding: 20px;
       }
 
-      .service-cards-grid,
-      .testi-grid {
+      .service-cards-grid {
         grid-template-columns: 1fr;
       }
 
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
+      /* Di HP, carousel tampil 1 kartu penuh agar nyaman digeser kanan-kiri */
+      .photo-slot,
+      .testi-card {
+        flex: 0 0 100%;
       }
-    }
 
-    @media (max-width: 480px) {
-      .gallery-grid {
-        grid-template-columns: 1fr;
+      .carousel-wrapper {
+        padding: 18px 14px;
+      }
+
+      .carousel-nav-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+      }
+
+      footer {
+        padding-bottom: 135px;
       }
     }
   </style>
@@ -692,27 +899,27 @@
 <body>
 
   <!-- Navigation -->
-  <header>
+  <header id="main-header">
     <div class="container">
-      <nav class="nav-wrap">
-        <a href="#home" class="btn-pill">Home</a>
-        <a href="#pricelist" class="btn-pill">Price List</a>
-        <a href="#schedule" class="btn-pill">Schedule</a>
-        <a href="#contact" class="btn-pill">Contact</a>
+      <nav class="nav-wrap" aria-label="Navigasi Utama">
+        <a href="#home" class="btn-pill smooth-link">Home</a>
+        <a href="#pricelist" class="btn-pill smooth-link">Price List</a>
+        <a href="#schedule" class="btn-pill smooth-link">Schedule</a>
+        <a href="#contact" class="btn-pill smooth-link">Contact</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- Hero -->
+    <!-- Hero (1 Layar Penuh Desktop) -->
     <section id="home" class="hero reveal">
       <h1>Capture Our Moment<br>With Qamora</h1>
       <div class="hero-actions">
-        <a id="hero-wa-btn" href="https://wa.me/6281234567890?text=Halo%20Qamora!%20Saya%20tertarik%20booking%20photobooth." target="_blank" rel="noopener" class="btn-pill btn-primary">
+        <a id="hero-wa-btn" href="#" target="_blank" rel="noopener" class="btn-pill btn-primary">
           Book Via Whatsapp
         </a>
-        <a href="#pricelist" class="btn-pill">
+        <a href="#pricelist" class="btn-pill smooth-link">
           View Price List
         </a>
       </div>
@@ -721,8 +928,8 @@
     <!-- About / Crafting Timeless Moments -->
     <section class="about-grid reveal">
       <div class="about-card-img">
-        <!-- Ganti src di bawah dengan foto showcase Qamora milikmu -->
-        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" alt="Qamora Photobooth Showcase">
+        <!-- Ganti dengan path foto lokalmu misal: images/about-qamora.jpg -->
+        <img id="about-image" src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" alt="Qamora Photobooth Showcase">
       </div>
       <div class="about-text">
         <h2>Crafting Timeless<br>Moments</h2>
@@ -735,14 +942,13 @@
       </div>
     </section>
 
-    <!-- Our Service (Interactive Tabs) -->
+    <!-- Our Service -->
     <section id="pricelist" class="section-block reveal">
       <div class="section-header">
         <h2>Our Service</h2>
         <p>Pilih layanan photobooth sesuai kebutuhan acaramu. Klik kategori di bawah untuk melihat detail fasilitas dan daftar harga.</p>
       </div>
 
-      <!-- 2 Baris Tombol Kategori -->
       <div class="service-tabs" role="tablist" aria-label="Kategori Layanan Qamora">
         <div class="tab-row">
           <button class="tab-btn active" data-service="on-location" role="tab" aria-selected="true">On Location</button>
@@ -755,23 +961,28 @@
         </div>
       </div>
 
-      <!-- Kontainer Detail Harga Dinamis -->
       <div id="service-display" class="service-panel"></div>
     </section>
 
-    <!-- Check Our Schedule -->
+    <!-- Check Our Schedule (Unlimited Bulan & Tahun + 3 Status) -->
     <section id="schedule" class="section-block reveal">
       <div class="section-header">
         <h2>Check Our Schedule</h2>
-        <p>Cek ketersediaan tanggal acaramu sebelum melakukan booking. Klik tanggal untuk menanyakan slot via WhatsApp.</p>
+        <p>Gunakan panah kiri/kanan untuk melihat bulan berikutnya. Klik tanggal yang tersedia untuk booking slot via WhatsApp.</p>
       </div>
 
       <div class="schedule-box">
         <div class="schedule-top">
-          <div class="schedule-month" id="schedule-month-label">Jadwal Bulan Ini</div>
+          <div class="month-nav">
+            <button type="button" class="month-btn" id="prev-month-btn" aria-label="Bulan Sebelumnya">‹</button>
+            <div class="schedule-month" id="schedule-month-label">November 2026</div>
+            <button type="button" class="month-btn" id="next-month-btn" aria-label="Bulan Berikutnya">›</button>
+          </div>
+
           <div class="schedule-legend">
             <span class="legend-item"><span class="dot-status dot-open"></span> Available</span>
             <span class="legend-item"><span class="dot-status dot-booked"></span> Booked</span>
+            <span class="legend-item"><span class="dot-status dot-unavail"></span> Tidak Tersedia</span>
           </div>
         </div>
 
@@ -782,79 +993,48 @@
       </div>
     </section>
 
-    <!-- Captured Moments -->
+    <!-- Captured Moments (Carousel Loop) -->
     <section class="section-block reveal">
       <div class="section-header">
         <h2>Captured Moments</h2>
-        <p>Intip keseruan dan hasil jepretan terbaik dari berbagai acara yang telah diabadikan bersama Qamora.</p>
+        <p>Geser ke kanan atau kiri untuk melihat keseruan dan hasil jepretan terbaik bersama Qamora.</p>
       </div>
 
-      <div class="gallery-container">
+      <div class="carousel-wrapper">
         <div class="gallery-filters">
           <button class="tab-btn active" data-filter="all">Semua</button>
           <button class="tab-btn" data-filter="event">Event</button>
         </div>
 
-        <div class="gallery-grid" id="gallery-grid">
-          <div class="photo-slot" data-category="event">
-            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=500&q=80" alt="Captured Moment 1">
-            <div class="photo-caption">Campus Event — Malang</div>
+        <div class="carousel-controls-row">
+          <button type="button" class="carousel-nav-btn" id="gallery-prev" aria-label="Foto Sebelumnya">‹</button>
+          <div class="carousel-viewport" id="gallery-viewport">
+            <div class="carousel-track" id="gallery-track"></div>
           </div>
-          <div class="photo-slot" data-category="all">
-            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=80" alt="Captured Moment 2">
-            <div class="photo-caption">Graduation Session</div>
-          </div>
-          <div class="photo-slot" data-category="event">
-            <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=500&q=80" alt="Captured Moment 3">
-            <div class="photo-caption">Private Party Booth</div>
-          </div>
+          <button type="button" class="carousel-nav-btn" id="gallery-next" aria-label="Foto Berikutnya">›</button>
         </div>
+
+        <div class="carousel-dots" id="gallery-dots"></div>
       </div>
     </section>
 
-    <!-- Testimoni -->
+    <!-- Testimoni (Carousel Loop) -->
     <section class="section-block reveal">
       <div class="section-header">
         <h2>Testimoni</h2>
         <p>Apa kata klien dan panitia acara setelah menggunakan layanan photobooth Qamora.</p>
       </div>
 
-      <div class="testi-grid">
-        <article class="testi-card">
-          <div>
-            <div class="quote-mark">“</div>
-            <div class="stars">★★★★★</div>
-            <p class="testi-body">Keren, sangat memuaskan untuk event! Lighting-nya cakep dan hasilnya jernih banget.</p>
+      <div class="carousel-wrapper">
+        <div class="carousel-controls-row">
+          <button type="button" class="carousel-nav-btn" id="testi-prev" aria-label="Testimoni Sebelumnya">‹</button>
+          <div class="carousel-viewport" id="testi-viewport">
+            <div class="carousel-track" id="testi-track"></div>
           </div>
-          <div class="testi-author">
-            <strong>Husein</strong>
-            <span>Event Organizer</span>
-          </div>
-        </article>
+          <button type="button" class="carousel-nav-btn" id="testi-next" aria-label="Testimoni Berikutnya">›</button>
+        </div>
 
-        <article class="testi-card">
-          <div>
-            <div class="quote-mark">“</div>
-            <div class="stars">★★★★★</div>
-            <p class="testi-body">Kru ramah, tepat waktu, dan proses scan QR softfile-nya super cepat tanpa antre lama.</p>
-          </div>
-          <div class="testi-author">
-            <strong>Husein</strong>
-            <span>Event Organizer</span>
-          </div>
-        </article>
-
-        <article class="testi-card">
-          <div>
-            <div class="quote-mark">“</div>
-            <div class="stars">★★★★★</div>
-            <p class="testi-body">Hasil cetak 4R tajam dan desain frame-nya sesuai request acara kampus kami. Recommended!</p>
-          </div>
-          <div class="testi-author">
-            <strong>Husein</strong>
-            <span>Event Organizer</span>
-          </div>
-        </article>
+        <div class="carousel-dots" id="testi-dots"></div>
       </div>
     </section>
 
@@ -869,28 +1049,109 @@
 
     <div class="social-links">
       <!-- Instagram -->
-      <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram Qamora">
+      <a id="link-ig" href="https://instagram.com/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram Qamora">
         <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
       </a>
 
       <!-- TikTok -->
-      <a href="https://tiktok.com/" target="_blank" rel="noopener" class="social-icon" aria-label="TikTok Qamora">
+      <a id="link-tiktok" href="https://tiktok.com/" target="_blank" rel="noopener" class="social-icon" aria-label="TikTok Qamora">
         <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg>
       </a>
 
       <!-- WhatsApp -->
-      <a href="https://wa.me/6281234567890?text=Halo%20Qamora!%20Saya%20ingin%20tanya%20paket%20photobooth." target="_blank" rel="noopener" class="social-icon" aria-label="WhatsApp Qamora">
+      <a id="link-wa" href="#" target="_blank" rel="noopener" class="social-icon" aria-label="WhatsApp Qamora">
         <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.68-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.45.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"/></svg>
       </a>
     </div>
   </footer>
 
   <script>
-    // ==========================================
-    // 1. KONFIGURASI DATA (MUDAH DIEDIT)
-    // ==========================================
-    const WHATSAPP_NUMBER = "6281234567890"; // Ganti dengan nomor WA Qamora (format 628...)
+    // =========================================================================
+    // PUSAT PENGATURAN DATA QAMORA (CUKUP EDIT BAGIAN INI SAJA)
+    // =========================================================================
 
+    // 1. KONTAK & SOSIAL MEDIA
+    const CONFIG = {
+      whatsappNumber: "6281234567890", // Format 628... tanpa tanda + atau spasi
+      instagramUrl: "https://instagram.com/",
+      tiktokUrl: "https://tiktok.com/",
+      aboutPhoto: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" // Bisa diganti "images/poster-about.jpg"
+    };
+
+    // 2. PENGATURAN JADWAL (FORMAT: "YYYY-MM-DD")
+    // Tambahkan tanggal baru kapan saja untuk bulan/tahun apa pun
+    const SCHEDULE_DATA = {
+      booked: [
+        "2026-11-07",
+        "2026-11-14",
+        "2026-11-21",
+        "2026-12-06",
+        "2026-12-20",
+        "2027-01-10"
+      ],
+      unavailable: [
+        "2026-11-11",
+        "2026-11-25",
+        "2026-12-02",
+        "2026-12-09",
+        "2026-12-16"
+      ]
+    };
+
+    // 3. DATA FOTO CAPTURED MOMENTS (TINGGAL TAMBAH BARIS BARU UNTUK FOTO BARU)
+    // Jika pakai folder GitHub, isi src dengan "images/nama-foto.jpg"
+    const GALLERY_ITEMS = [
+      {
+        src: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80",
+        caption: "Campus Event — Malang",
+        category: "event"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80",
+        caption: "Graduation Session",
+        category: "non-event"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=600&q=80",
+        caption: "Private Party Booth",
+        category: "event"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
+        caption: "Birthday Celebration",
+        category: "event"
+      }
+    ];
+
+    // 4. DATA TESTIMONI (TINGGAL TAMBAH OBJEK BARU DI BAWAH INI)
+    const TESTIMONIALS_DATA = [
+      {
+        name: "Husein",
+        role: "Event Organizer",
+        stars: 5,
+        text: "Keren, sangat memuaskan untuk event! Lighting-nya cakep dan hasil cetaknya jernih banget."
+      },
+      {
+        name: "Nabila",
+        role: "Panitia Acara Kampus",
+        stars: 5,
+        text: "Kru ramah, datang tepat waktu, dan proses scan QR softfile-nya super cepat tanpa antre lama."
+      },
+      {
+        name: "Raka",
+        role: "Graduation Client",
+        stars: 5,
+        text: "Hasil cetak 4R tajam dan desain frame-nya sesuai request acara kami. Recommended banget di Malang!"
+      },
+      {
+        name: "Alya",
+        role: "Wedding Committee",
+        stars: 5,
+        text: "Tamu undangan senang sekali foto di booth Qamora. Kualitas kamera dan pencahayaan serasa studio."
+      }
+    ];
+
+    // 5. DAFTAR HARGA & PAKET LAYANAN
     const SERVICES_DATA = {
       "on-location": {
         title: "On Location",
@@ -980,14 +1241,66 @@
       }
     };
 
-    // Daftar tanggal yang sudah penuh pada bulan berjalan (contoh: tanggal 7, 14, 21, 28)
-    const BOOKED_DATES = [7, 14, 21, 28];
+    // =========================================================================
+    // LOGIKA APLIKASI (TIDAK PERLU DIUBAH KECUALI INGIN KUSTOMISASI LANJUT)
+    // =========================================================================
 
-    // ==========================================
-    // 2. RENDER SERVICE TABS INTERAKTIF
-    // ==========================================
+    // Terapkan Config Kontak & Foto About
+    const defaultWaUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("Halo Qamora! Saya tertarik booking photobooth.")}`;
+    document.getElementById("hero-wa-btn").href = defaultWaUrl;
+    document.getElementById("link-wa").href = defaultWaUrl;
+    document.getElementById("link-ig").href = CONFIG.instagramUrl;
+    document.getElementById("link-tiktok").href = CONFIG.tiktokUrl;
+    document.getElementById("about-image").src = CONFIG.aboutPhoto;
+
+    // -------------------------------------------------------------------------
+    // SMOOTH SCROLL BERTAHAP (MELUNCUR HALUS DARI POSISI AWAL KE TUJUAN)
+    // -------------------------------------------------------------------------
+    function smoothScrollToTarget(targetElement, duration = 850) {
+      const headerHeight = document.getElementById("main-header").offsetHeight || 70;
+      const startY = window.pageYOffset;
+      const targetY = targetElement.getBoundingClientRect().top + startY - headerHeight - 12;
+      const distance = targetY - startY;
+      let startTime = null;
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function animationStep(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easedProgress = easeInOutCubic(progress);
+
+        window.scrollTo(0, startY + distance * easedProgress);
+
+        if (elapsed < duration) {
+          requestAnimationFrame(animationStep);
+        }
+      }
+
+      requestAnimationFrame(animationStep);
+    }
+
+    document.querySelectorAll(".smooth-link").forEach(link => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            smoothScrollToTarget(target, 900);
+          }
+        }
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // RENDER SERVICE TABS
+    // -------------------------------------------------------------------------
     const serviceDisplay = document.getElementById("service-display");
-    const tabButtons = document.querySelectorAll(".service-tabs .tab-btn");
+    const serviceTabButtons = document.querySelectorAll(".service-tabs .tab-btn");
 
     function renderService(key) {
       const data = SERVICES_DATA[key];
@@ -1022,7 +1335,7 @@
             </div>
           </div>
           <div class="service-cta-note">
-            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="btn-pill btn-primary">
+            <a href="https://wa.me/${CONFIG.whatsappNumber}?text=${waText}" target="_blank" rel="noopener" class="btn-pill btn-primary">
               Pilih Paket ${data.title} →
             </a>
           </div>
@@ -1030,9 +1343,9 @@
       `;
     }
 
-    tabButtons.forEach(btn => {
+    serviceTabButtons.forEach(btn => {
       btn.addEventListener("click", () => {
-        tabButtons.forEach(b => {
+        serviceTabButtons.forEach(b => {
           b.classList.remove("active");
           b.setAttribute("aria-selected", "false");
         });
@@ -1042,22 +1355,28 @@
       });
     });
 
-    // Tampilkan default "On Location" saat pertama kali dimuat
     renderService("on-location");
 
-    // ==========================================
-    // 3. KALENDER SCHEDULE INTERAKTIF
-    // ==========================================
-    function renderSchedule() {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
-      const monthNames = [
-        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-      ];
+    // -------------------------------------------------------------------------
+    // KALENDER UNLIMITED BULAN & TAHUN + 3 STATUS
+    // -------------------------------------------------------------------------
+    const nowDate = new Date();
+    let currentCalYear = nowDate.getFullYear();
+    let currentCalMonth = nowDate.getMonth();
 
-      document.getElementById("schedule-month-label").textContent = `${monthNames[month]} ${year}`;
+    const MONTH_NAMES = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    function formatDateKey(year, monthIndex, day) {
+      const m = String(monthIndex + 1).padStart(2, "0");
+      const d = String(day).padStart(2, "0");
+      return `${year}-${m}-${d}`;
+    }
+
+    function renderCalendar(year, month) {
+      document.getElementById("schedule-month-label").textContent = `${MONTH_NAMES[month]} ${year}`;
       const grid = document.getElementById("calendar-grid");
       const statusText = document.getElementById("schedule-status-text");
 
@@ -1072,12 +1391,19 @@
       }
 
       for (let d = 1; d <= totalDays; d++) {
-        const isBooked = BOOKED_DATES.includes(d);
-        html += `
-          <div class="cal-cell ${isBooked ? "booked" : "open"}" data-day="${d}" data-booked="${isBooked}">
-            ${d}
-          </div>
-        `;
+        const key = formatDateKey(year, month, d);
+        let statusClass = "open";
+        let statusType = "open";
+
+        if (SCHEDULE_DATA.booked.includes(key)) {
+          statusClass = "booked";
+          statusType = "booked";
+        } else if (SCHEDULE_DATA.unavailable.includes(key)) {
+          statusClass = "unavailable";
+          statusType = "unavailable";
+        }
+
+        html += `<div class="cal-cell ${statusClass}" data-day="${d}" data-status="${statusType}">${d}</div>`;
       }
 
       grid.innerHTML = html;
@@ -1085,47 +1411,208 @@
       grid.querySelectorAll(".cal-cell").forEach(cell => {
         cell.addEventListener("click", () => {
           const day = cell.dataset.day;
-          const booked = cell.dataset.booked === "true";
-          const dateLabel = `${day} ${monthNames[month]} ${year}`;
+          const status = cell.dataset.status;
+          const dateLabel = `${day} ${MONTH_NAMES[month]} ${year}`;
 
-          if (booked) {
+          if (status === "booked") {
             statusText.innerHTML = `Tanggal <strong>${dateLabel}</strong> sudah <strong>Booked</strong>. Silakan pilih tanggal lain.`;
+          } else if (status === "unavailable") {
+            statusText.innerHTML = `Tanggal <strong>${dateLabel}</strong> <strong>Tidak Tersedia</strong> (jadwal internal/kuliah). Silakan pilih tanggal lain.`;
           } else {
             const msg = encodeURIComponent(`Halo Qamora! Saya mau cek & booking slot tanggal ${dateLabel}.`);
-            statusText.innerHTML = `Tanggal <strong>${dateLabel}</strong> tersedia! <a href="https://wa.me/${+6281351880608}?text=${msg}" target="_blank" style="color:#fff;text-decoration:underline;font-weight:600;">Klik di sini untuk booking via WA</a>`;
+            statusText.innerHTML = `Tanggal <strong>${dateLabel}</strong> tersedia! <a href="https://wa.me/${CONFIG.whatsappNumber}?text=${msg}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;font-weight:600;">Klik di sini untuk booking via WA →</a>`;
           }
         });
       });
     }
 
-    renderSchedule();
+    document.getElementById("prev-month-btn").addEventListener("click", () => {
+      currentCalMonth--;
+      if (currentCalMonth < 0) {
+        currentCalMonth = 11;
+        currentCalYear--;
+      }
+      renderCalendar(currentCalYear, currentCalMonth);
+    });
 
-    // ==========================================
-    // 4. FILTER GALERI CAPTURED MOMENTS
-    // ==========================================
-    const filterButtons = document.querySelectorAll(".gallery-filters .tab-btn");
-    const photoSlots = document.querySelectorAll(".photo-slot");
+    document.getElementById("next-month-btn").addEventListener("click", () => {
+      currentCalMonth++;
+      if (currentCalMonth > 11) {
+        currentCalMonth = 0;
+        currentCalYear++;
+      }
+      renderCalendar(currentCalYear, currentCalMonth);
+    });
 
-    filterButtons.forEach(btn => {
+    renderCalendar(currentCalYear, currentCalMonth);
+
+    // -------------------------------------------------------------------------
+    // HELPER CAROUSEL LOOP (UNTUK CAPTURED MOMENTS & TESTIMONI)
+    // -------------------------------------------------------------------------
+    function createLoopCarousel({ trackId, viewportId, prevBtnId, nextBtnId, dotsId, items, renderItem }) {
+      const track = document.getElementById(trackId);
+      const viewport = document.getElementById(viewportId);
+      const prevBtn = document.getElementById(prevBtnId);
+      const nextBtn = document.getElementById(nextBtnId);
+      const dotsContainer = document.getElementById(dotsId);
+
+      let currentItems = [...items];
+      let currentIndex = 0;
+      let startX = 0;
+
+      function getVisibleCount() {
+        return window.innerWidth <= 768 ? 1 : 3;
+      }
+
+      function renderSlides() {
+        if (currentItems.length === 0) {
+          track.innerHTML = `<p style="color:var(--text-muted);font-size:0.85rem;padding:20px;">Belum ada item pada kategori ini.</p>`;
+          dotsContainer.innerHTML = "";
+          return;
+        }
+        track.innerHTML = currentItems.map(renderItem).join("");
+        renderDots();
+        updatePosition();
+      }
+
+      function renderDots() {
+        dotsContainer.innerHTML = currentItems
+          .map((_, idx) => `<button type="button" class="c-dot ${idx === currentIndex ? "active" : ""}" data-idx="${idx}" aria-label="Slide ${idx + 1}"></button>`)
+          .join("");
+
+        dotsContainer.querySelectorAll(".c-dot").forEach(dot => {
+          dot.addEventListener("click", () => {
+            currentIndex = Number(dot.dataset.idx);
+            updatePosition();
+          });
+        });
+      }
+
+      function updatePosition() {
+        if (currentItems.length === 0) return;
+        const visible = getVisibleCount();
+        const maxStart = Math.max(0, currentItems.length - visible);
+
+        // Jika slide melebihi batas kanan, loop kembali ke awal (0)
+        if (currentIndex > maxStart) {
+          currentIndex = 0;
+        } else if (currentIndex < 0) {
+          currentIndex = maxStart;
+        }
+
+        const firstSlide = track.children[0];
+        if (!firstSlide) return;
+        const slideWidth = firstSlide.getBoundingClientRect().width;
+        const gap = 16;
+        track.style.transform = `translateX(-${currentIndex * (slideWidth + gap)}px)`;
+
+        dotsContainer.querySelectorAll(".c-dot").forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === currentIndex);
+        });
+      }
+
+      function nextSlide() {
+        if (currentItems.length === 0) return;
+        const visible = getVisibleCount();
+        const maxStart = Math.max(0, currentItems.length - visible);
+        currentIndex = currentIndex >= maxStart ? 0 : currentIndex + 1;
+        updatePosition();
+      }
+
+      function prevSlide() {
+        if (currentItems.length === 0) return;
+        const visible = getVisibleCount();
+        const maxStart = Math.max(0, currentItems.length - visible);
+        currentIndex = currentIndex <= 0 ? maxStart : currentIndex - 1;
+        updatePosition();
+      }
+
+      nextBtn.addEventListener("click", nextSlide);
+      prevBtn.addEventListener("click", prevSlide);
+
+      // Dukungan Geser (Swipe) di Layar Sentuh HP
+      viewport.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+
+      viewport.addEventListener("touchend", (e) => {
+        const endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        if (Math.abs(diff) > 40) {
+          if (diff > 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", updatePosition);
+
+      renderSlides();
+
+      return {
+        setItems(newItems) {
+          currentItems = [...newItems];
+          currentIndex = 0;
+          renderSlides();
+        }
+      };
+    }
+
+    // Inisialisasi Carousel Captured Moments
+    const galleryCarousel = createLoopCarousel({
+      trackId: "gallery-track",
+      viewportId: "gallery-viewport",
+      prevBtnId: "gallery-prev",
+      nextBtnId: "gallery-next",
+      dotsId: "gallery-dots",
+      items: GALLERY_ITEMS,
+      renderItem: (item) => `
+        <div class="photo-slot">
+          <img src="${item.src}" alt="${item.caption}" loading="lazy">
+          <div class="photo-caption">${item.caption}</div>
+        </div>
+      `
+    });
+
+    // Filter Tombol "Semua" & "Event" pada Captured Moments
+    const galleryFilterBtns = document.querySelectorAll(".gallery-filters .tab-btn");
+    galleryFilterBtns.forEach(btn => {
       btn.addEventListener("click", () => {
-        filterButtons.forEach(b => b.classList.remove("active"));
+        galleryFilterBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const filter = btn.dataset.filter;
-
-        photoSlots.forEach(slot => {
-          if (filter === "all" || slot.dataset.category === filter) {
-            slot.style.display = "block";
-            slot.style.animation = "fadeSlideUp 0.35s ease";
-          } else {
-            slot.style.display = "none";
-          }
-        });
+        const filtered = filter === "all"
+          ? GALLERY_ITEMS
+          : GALLERY_ITEMS.filter(item => item.category === filter);
+        galleryCarousel.setItems(filtered);
       });
     });
 
-    // ==========================================
-    // 5. ANIMASI SCROLL REVEAL
-    // ==========================================
+    // Inisialisasi Carousel Testimoni
+    createLoopCarousel({
+      trackId: "testi-track",
+      viewportId: "testi-viewport",
+      prevBtnId: "testi-prev",
+      nextBtnId: "testi-next",
+      dotsId: "testi-dots",
+      items: TESTIMONIALS_DATA,
+      renderItem: (t) => `
+        <article class="testi-card">
+          <div>
+            <div class="quote-mark">“</div>
+            <div class="stars">${"★".repeat(t.stars)}${"☆".repeat(5 - t.stars)}</div>
+            <p class="testi-body">${t.text}</p>
+          </div>
+          <div class="testi-author">
+            <strong>${t.name}</strong>
+            <span>${t.role}</span>
+          </div>
+        </article>
+      `
+    });
+
+    // -------------------------------------------------------------------------
+    // ANIMASI SCROLL REVEAL
+    // -------------------------------------------------------------------------
     const revealElements = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1134,7 +1621,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     revealElements.forEach(el => observer.observe(el));
   </script>
